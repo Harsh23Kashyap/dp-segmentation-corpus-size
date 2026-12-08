@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["dpseg-size-prefs"],
+  "steps": [
+    {"name": "choose seed 13", "actions": [{"click": "#seeds [data-seed='13']"}], "expect": [{"text": ["#verdict", "Seed 13: the gap widened by 18.13 points"]}, {"text": ["#compare", "33.71"]}]},
+    {"name": "choose seed 15", "actions": [{"click": "#seeds [data-seed='15']"}], "expect": [{"text": ["#verdict", "16.89"]}, {"count": ["#seeds [aria-pressed='true']", 1]}]},
+    {"name": "open checks", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["light", "dark"],
+  "export": {"before": [{"click": "#seeds [data-seed='12']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

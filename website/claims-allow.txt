@@ -1,0 +1,4 @@
+# Structural numbers: the paper year, its journal volume, and the CC BY license version.
+2009
+112
+4.0

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does more speech make a word segmenter merge more words?</title>
+  <meta name="description" content="A reimplementation of the unigram Dirichlet process word segmenter, with the scored utterances held fixed and the training set grown from 1,000 to 8,790 utterances.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded, so no numbers are shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="lead">
+        <div class="lead-text">
+          <p class="kicker">Word segmentation of speech to infants</p>
+          <h1>Does more speech make a word segmenter merge more words?</h1>
+          <p class="lede">Goldwater, Griffiths and Johnson (2009) showed that a unigram model of word segmentation undersegments: on the Bernstein-Ratner corpus it put in few false boundaries (boundary precision 92.4) but missed many true ones (boundary recall 62.2), a gap of 30.2 points. We asked whether that gap depends on how much speech the model sees.</p>
+          <div class="finding">
+            <h2 class="finding-title">Same 1,000 scored utterances, two training sizes</h2>
+            <p>Training on 8,790 utterances instead of only the 1,000 scored ones widened boundary precision minus recall by a mean of <strong>18.71 points</strong> over 5 seeds (95% t interval 17.00 to 20.43). The gap was 15.23 points in the 1,000-utterance control and 33.94 points with 8,790 training utterances.</p>
+          </div>
+          <p class="action"><a class="button" href="#inspector">Compare one seed's two runs</a></p>
+        </div>
+        <figure class="ruler-figure" aria-labelledby="ruler-caption">
+          <figcaption id="ruler-caption">BP minus BR on utterances 1,001 to 2,000, per seed. Open tick: 1,000 training utterances. Filled tick: 8,790. Dashed line: the paper's 30.2.</figcaption>
+          <div id="ruler"></div>
+        </figure>
+      </header>
+
+      <section aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper</h2>
+        <p>The paper models how an infant could find word boundaries in continuous speech. Each utterance is a string of phonemes with no spaces. The unigram model assumes every word is drawn independently from a Dirichlet process: a new word is spelled out phoneme by phoneme, and a word already used is reused with probability that grows with its count. A Gibbs sampler visits each possible boundary in turn and keeps or removes it according to the posterior. The paper's point is that a model which ignores context explains frequent word sequences by treating them as single words, which shows up as high boundary precision with low boundary recall.</p>
+        <h3>Our reproduction on the 1,000-utterance development slice</h3>
+        <p>We reimplemented the sampler in Python from Appendix A of the paper. On utterances 1 to 1,000 at 2,000 iterations, BP exceeded BR in 3 of 3 seeds, but by only 3.9 to 8.1 points, under our stated 10-point tolerance. The paper ran all 9,790 utterances at 20,000 iterations. That shortfall is why we designed the training-size comparison below.</p>
+        <h3>Our reproduction with 8,790 training utterances</h3>
+        <p>With 8,790 training utterances, mean BP minus BR on the scored 1,000 was 33.94 points against a threshold of 10; the paper reports 30.2 points on all 9,790 utterances.</p>
+      </section>
+
+      <section aria-labelledby="study-h">
+        <h2 id="study-h">Our study: training size with the scored utterances held fixed</h2>
+        <p>Both conditions score the same utterances, 1,001 to 2,000 of the corpus, with the same model, hyperparameters, annealing schedule and seeds. The control trains on those 1,000 utterances only. The large-corpus condition trains on 8,790 utterances, the scored 1,000 plus every later utterance of the corpus (9,790 in all), so it differs only in the extra unscored utterances. The comparison and its success rule were sealed before the runs.</p>
+        <h3>Result on utterances 1,001 to 2,000</h3>
+        <p>D, the large-corpus gap minus the control gap, was above 0 in 5 of 5 seeds: 19.86, 20.30, 18.13, 18.39 and 16.89 points for seeds 11 to 15. The sealed target was a mean D of at least 8 points with the interval above 0, so by the protocol rule the hypothesis is supported.</p>
+        <div class="scroll-region" role="region" aria-label="Control and large-corpus measures" tabindex="0">
+          <table>
+            <caption>Ranges over 5 seeds, scored on utterances 1,001 to 2,000</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">1,000 training utterances</th><th scope="col">8,790 training utterances</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">BP minus BR, mean</th><td>15.23</td><td>33.94</td></tr>
+              <tr><th scope="row">Boundary precision (BP)</th><td>86.58 to 88.88</td><td>91.87 to 94.06</td></tr>
+              <tr><th scope="row">Boundary recall (BR)</th><td>71.00 to 74.23</td><td>57.60 to 59.55</td></tr>
+              <tr><th scope="row">Token F</th><td>60.45 to 65.42</td><td>49.78 to 52.23</td></tr>
+              <tr><th scope="row">Lexicon F</th><td>59.74 to 63.28</td><td>59.62 to 63.43</td></tr>
+              <tr><th scope="row">Multiword token rate, percent</th><td>18.55 to 21.47</td><td>33.51 to 34.42</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Mechanism check on utterances 1,001 to 2,000</h3>
+        <p>The multiword token rate is the share of the model's tokens that span a true word boundary. It was higher with more data in 5 of 5 seeds; the protocol needed 4 of 5. With more speech, the model merged more true words into single units on the same utterances, and token F fell by 9.56 to 13.31 points per seed.</p>
+      </section>
+
+      <section id="inspector" aria-labelledby="inspector-h" tabindex="-1">
+        <h2 id="inspector-h">Inspect one seed: control run beside large-corpus run</h2>
+        <p>Choose a seed. Each seed ran twice, once per training size, and both runs were scored on utterances 1,001 to 2,000.</p>
+        <div class="seed-row">
+          <div class="seeds" role="group" aria-label="Seed" id="seeds"></div>
+          <button id="play" type="button" class="quiet">Play through seeds</button>
+          <p id="playstate" class="muted" aria-live="polite">paused</p>
+        </div>
+        <div class="compare stack-grid" id="compare"></div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <div class="export-row">
+          <button id="export" type="button">Export this seed as JSON</button>
+          <p class="muted" id="export-note">The file carries the data hash and claim ids; <code>tools/check_export.py</code> in the source accepts it only if every value matches the saved results.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="more-h">
+        <h2 id="more-h">Checks, limits and sources</h2>
+        <details>
+          <summary>Checks on the result</summary>
+          <p>An independent validator that imports none of the run code recomputed the gold counts on the scored slice (3,262 tokens, 2,262 internal boundaries, 353 types), the primary statistics and the verdict. 107 of 107 checks passed and 11 of 11 planted corruptions were rejected. A clean rerun of 10 of 10 runs in the same locked environment reproduced 180 of 180 compared fields exactly, excluding wall-clock seconds.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>This tests our Python reimplementation at 2,000 of the paper's 20,000 iterations on one scored set of 1,000 utterances and two training sizes; it does not test the authors' code. The interval reflects seed-to-seed variation only. A 1,000-utterance chain may mix differently from an 8,790-utterance chain at the same number of sweeps, so part of the difference could reflect convergence rather than the posterior.</p>
+        </details>
+        <details>
+          <summary>Not run</summary>
+          <p>A full-corpus run at 20,000 iterations, intermediate training sizes, a second scored slice, and a literature search for prior corpus-size studies of this model. We make no novelty claim.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Sharon Goldwater, Thomas L. Griffiths and Mark Johnson, "A Bayesian framework for word segmentation: Exploring the effects of context", Cognition 112(1), 2009.</li>
+            <li>Corpus: the phonemic Bernstein-Ratner corpus of speech to infants as distributed with the authors' segmentation code. No corpus text is shown on this page.</li>
+            <li>The authors' C++ code carries no license; it was read as a reference only and none of it is copied here.</li>
+            <li>Design review method: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "A Bayesian framework for word segmentation: Exploring the effects of context" (Goldwater, Griffiths and Johnson, 2009); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

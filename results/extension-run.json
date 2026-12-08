@@ -1,0 +1,22 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/drive_main.py",
+ "started": "2026-12-05T23:26:56+0530",
+ "finished": "2026-12-05T23:49:21+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/main/S-seed11.json",
+  "results/main/L-seed11.json",
+  "results/main/S-seed12.json",
+  "results/main/L-seed12.json",
+  "results/main/S-seed13.json",
+  "results/main/L-seed13.json",
+  "results/main/S-seed14.json",
+  "results/main/L-seed14.json",
+  "results/main/S-seed15.json",
+  "results/main/L-seed15.json",
+  "results/main/progress.jsonl",
+  "results/main-summary.json"
+ ],
+ "receipts": 10
+}

@@ -1,0 +1,691 @@
+{
+ "validator": "validate/validate_main.py",
+ "inputs": {
+  "results/main/L-seed11.json": "e575dc790fc98db7a1fdb44c02b3540e0b6a5d3799e1d6d7a8d7fb1396dac501",
+  "results/main/L-seed12.json": "505949f81879c575730267fb415e7a31c336b02ea269a4eb41e671ca1af40941",
+  "results/main/L-seed13.json": "4ec75e0e339cd7cd1bcca26ac713b5a395177c3473282a812405db019ce25e3c",
+  "results/main/L-seed14.json": "d34628f03c7be5a6b58cbea7f62678d4f7eab758cf854affd6f7c85e7a523e44",
+  "results/main/L-seed15.json": "e9a7c5ab6af066b17545a88dc3fc2ea927710202f037df54e0b99a5763be42fe",
+  "results/main/S-seed11.json": "6e469ee22aa58b2fc9b1667a019c0e8f0e3bed8e04a4eed8d45039a0be3ea092",
+  "results/main/S-seed12.json": "eb7fab6351234da5169916900c6455df75135af1854eb4a4c824bab81b076f74",
+  "results/main/S-seed13.json": "3b8a1dc58721c352116e8297d7486af8bd661f8308bae950d914383708d758f6",
+  "results/main/S-seed14.json": "01faf48c51f95ac724aa4fe9fae7c5f5e0b426974babb446e816e5e57d81be9a",
+  "results/main/S-seed15.json": "7eabed0bc03eb6cd5bd1f9913c9f6d06dff4315f4b795db1766687f5febba5bb",
+  "results/main/receipt-L-seed11.json.gz": "ddf38750d3451d1e0345e09fdcb702622a35512b996e36b7ad6ddd1a45316637",
+  "results/main/receipt-L-seed12.json.gz": "64cf5aaecdf2b0a1b99318721960b7d46f66f2c3e10905795ddfd4f45b73d8f5",
+  "results/main/receipt-L-seed13.json.gz": "8cd7a76204369f1ef31f5750560c92b328331df4bbd392ab92de06f4ae573857",
+  "results/main/receipt-L-seed14.json.gz": "9f94647e9533f672fa46524bf521d96731647da1f3ecd1e6da056a6b2f3b7204",
+  "results/main/receipt-L-seed15.json.gz": "c5119ec51c331dc35897c385832d677f8ddd3a70c96050ea5efcf1c5b586f214",
+  "results/main/receipt-S-seed11.json.gz": "4635e1ea67eeb7a7e54d59e4ad837aacda6f9271f2d09fd88e149478ef1b970c",
+  "results/main/receipt-S-seed12.json.gz": "b36b6cdf21c179609a3e40ab831d0c022d28aee09467f8e3733978fd8a2b6c83",
+  "results/main/receipt-S-seed13.json.gz": "8628d5645e5d48cc74455dacab890581e09ab6e0233becd7e028b8da35e0a367",
+  "results/main/receipt-S-seed14.json.gz": "1dc2357058b076b466a3b6c1b511d96d38edfbc1908d96cc6784f7547f455706",
+  "results/main/receipt-S-seed15.json.gz": "70b64a82ffb68f1c83d33c948ee94e31d8425355d8ad806ced2484eb3fb5cf48",
+  "results/main-summary.json": "01acbbf1e162d0fcae4f3a14b22a81753ebc6803c97a0c7b6994e2a47afc047f",
+  "PROTOCOL.md": "f333a5f64a5d70d43144ee9f5fd6411ea0e4b16863bdf5617de952eac87b4d37"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "br_data.tar sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "096ddaea164df7155fb90a4f828ac262a6f115e6aee6935aae2ca2908115d3ba"
+  },
+  {
+   "name": "extracted br-phono.txt equals the tar member",
+   "ok": true,
+   "detail": "b76e44c4270cb80e4c1a509fbb9781f077af4a47fec9f2d014b51b044d6c7c99"
+  },
+  {
+   "name": "membership: exactly S and L for seeds 11 to 15",
+   "ok": true,
+   "detail": "10 of 10 expected, extra []"
+  },
+  {
+   "name": "corpus has 9,790 utterances, scored slice 1,000 non-empty",
+   "ok": true,
+   "detail": "{\"n_lines\": 9790, \"utts\": 1000, \"empty\": 0, \"tokens\": 3262, \"boundaries\": 2262, \"types\": 353}"
+  },
+  {
+   "name": "L-seed11.json: labels match file name",
+   "ok": true,
+   "detail": "condition L, seed 11"
+  },
+  {
+   "name": "L-seed11.json: split",
+   "ok": true,
+   "detail": "train 8790, scored 1000, iterations 2000"
+  },
+  {
+   "name": "L-seed11.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "L-seed11.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1487.0000 from R, 1487.0000 from P"
+  },
+  {
+   "name": "L-seed11.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1347.0000 of 2262 gold, 1432 hyp"
+  },
+  {
+   "name": "L-seed11.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 274.0000 of 353, hyp types 511.0000"
+  },
+  {
+   "name": "L-seed11.json: multiword count integral",
+   "ok": true,
+   "detail": "815.0000 of 2432"
+  },
+  {
+   "name": "L-seed11.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed11.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed11.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['L', '11']"
+  },
+  {
+   "name": "L-seed12.json: labels match file name",
+   "ok": true,
+   "detail": "condition L, seed 12"
+  },
+  {
+   "name": "L-seed12.json: split",
+   "ok": true,
+   "detail": "train 8790, scored 1000, iterations 2000"
+  },
+  {
+   "name": "L-seed12.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "L-seed12.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1459.0000 from R, 1459.0000 from P"
+  },
+  {
+   "name": "L-seed12.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1340.0000 of 2262 gold, 1437 hyp"
+  },
+  {
+   "name": "L-seed12.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 264.0000 of 353, hyp types 507.0000"
+  },
+  {
+   "name": "L-seed12.json: multiword count integral",
+   "ok": true,
+   "detail": "828.0000 of 2437"
+  },
+  {
+   "name": "L-seed12.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed12.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed12.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['L', '12']"
+  },
+  {
+   "name": "L-seed13.json: labels match file name",
+   "ok": true,
+   "detail": "condition L, seed 13"
+  },
+  {
+   "name": "L-seed13.json: split",
+   "ok": true,
+   "detail": "train 8790, scored 1000, iterations 2000"
+  },
+  {
+   "name": "L-seed13.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "L-seed13.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1452.0000 from R, 1452.0000 from P"
+  },
+  {
+   "name": "L-seed13.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1346.0000 of 2262 gold, 1444 hyp"
+  },
+  {
+   "name": "L-seed13.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 264.0000 of 353, hyp types 503.0000"
+  },
+  {
+   "name": "L-seed13.json: multiword count integral",
+   "ok": true,
+   "detail": "827.0000 of 2444"
+  },
+  {
+   "name": "L-seed13.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed13.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed13.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['L', '13']"
+  },
+  {
+   "name": "L-seed14.json: labels match file name",
+   "ok": true,
+   "detail": "condition L, seed 14"
+  },
+  {
+   "name": "L-seed14.json: split",
+   "ok": true,
+   "detail": "train 8790, scored 1000, iterations 2000"
+  },
+  {
+   "name": "L-seed14.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "L-seed14.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1416.0000 from R, 1416.0000 from P"
+  },
+  {
+   "name": "L-seed14.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1303.0000 of 2262 gold, 1414 hyp"
+  },
+  {
+   "name": "L-seed14.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 263.0000 of 353, hyp types 513.0000"
+  },
+  {
+   "name": "L-seed14.json: multiword count integral",
+   "ok": true,
+   "detail": "831.0000 of 2414"
+  },
+  {
+   "name": "L-seed14.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed14.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed14.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['L', '14']"
+  },
+  {
+   "name": "L-seed15.json: labels match file name",
+   "ok": true,
+   "detail": "condition L, seed 15"
+  },
+  {
+   "name": "L-seed15.json: split",
+   "ok": true,
+   "detail": "train 8790, scored 1000, iterations 2000"
+  },
+  {
+   "name": "L-seed15.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "L-seed15.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1422.0000 from R, 1422.0000 from P"
+  },
+  {
+   "name": "L-seed15.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1333.0000 of 2262 gold, 1451 hyp"
+  },
+  {
+   "name": "L-seed15.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 254.0000 of 353, hyp types 499.0000"
+  },
+  {
+   "name": "L-seed15.json: multiword count integral",
+   "ok": true,
+   "detail": "839.0000 of 2451"
+  },
+  {
+   "name": "L-seed15.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed15.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L-seed15.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['L', '15']"
+  },
+  {
+   "name": "S-seed11.json: labels match file name",
+   "ok": true,
+   "detail": "condition S, seed 11"
+  },
+  {
+   "name": "S-seed11.json: split",
+   "ok": true,
+   "detail": "train 1000, scored 1000, iterations 2000"
+  },
+  {
+   "name": "S-seed11.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "S-seed11.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 2012.0000 from R, 2012.0000 from P"
+  },
+  {
+   "name": "S-seed11.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1679.0000 of 2262 gold, 1889 hyp"
+  },
+  {
+   "name": "S-seed11.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 218.0000 of 353, hyp types 336.0000"
+  },
+  {
+   "name": "S-seed11.json: multiword count integral",
+   "ok": true,
+   "detail": "536.0000 of 2889"
+  },
+  {
+   "name": "S-seed11.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed11.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed11.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['S', '11']"
+  },
+  {
+   "name": "S-seed12.json: labels match file name",
+   "ok": true,
+   "detail": "condition S, seed 12"
+  },
+  {
+   "name": "S-seed12.json: split",
+   "ok": true,
+   "detail": "train 1000, scored 1000, iterations 2000"
+  },
+  {
+   "name": "S-seed12.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "S-seed12.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1914.0000 from R, 1914.0000 from P"
+  },
+  {
+   "name": "S-seed12.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1649.0000 of 2262 gold, 1904 hyp"
+  },
+  {
+   "name": "S-seed12.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 211.0000 of 353, hyp types 333.0000"
+  },
+  {
+   "name": "S-seed12.json: multiword count integral",
+   "ok": true,
+   "detail": "570.0000 of 2904"
+  },
+  {
+   "name": "S-seed12.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed12.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed12.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['S', '12']"
+  },
+  {
+   "name": "S-seed13.json: labels match file name",
+   "ok": true,
+   "detail": "condition S, seed 13"
+  },
+  {
+   "name": "S-seed13.json: split",
+   "ok": true,
+   "detail": "train 1000, scored 1000, iterations 2000"
+  },
+  {
+   "name": "S-seed13.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "S-seed13.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1849.0000 from R, 1849.0000 from P"
+  },
+  {
+   "name": "S-seed13.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1606.0000 of 2262 gold, 1855 hyp"
+  },
+  {
+   "name": "S-seed13.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 207.0000 of 353, hyp types 340.0000"
+  },
+  {
+   "name": "S-seed13.json: multiword count integral",
+   "ok": true,
+   "detail": "613.0000 of 2855"
+  },
+  {
+   "name": "S-seed13.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed13.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed13.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['S', '13']"
+  },
+  {
+   "name": "S-seed14.json: labels match file name",
+   "ok": true,
+   "detail": "condition S, seed 14"
+  },
+  {
+   "name": "S-seed14.json: split",
+   "ok": true,
+   "detail": "train 1000, scored 1000, iterations 2000"
+  },
+  {
+   "name": "S-seed14.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "S-seed14.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1928.0000 from R, 1928.0000 from P"
+  },
+  {
+   "name": "S-seed14.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1641.0000 of 2262 gold, 1850 hyp"
+  },
+  {
+   "name": "S-seed14.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 214.0000 of 353, hyp types 340.0000"
+  },
+  {
+   "name": "S-seed14.json: multiword count integral",
+   "ok": true,
+   "detail": "585.0000 of 2850"
+  },
+  {
+   "name": "S-seed14.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed14.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed14.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['S', '14']"
+  },
+  {
+   "name": "S-seed15.json: labels match file name",
+   "ok": true,
+   "detail": "condition S, seed 15"
+  },
+  {
+   "name": "S-seed15.json: split",
+   "ok": true,
+   "detail": "train 1000, scored 1000, iterations 2000"
+  },
+  {
+   "name": "S-seed15.json: gold token count",
+   "ok": true,
+   "detail": "3262 vs 3262"
+  },
+  {
+   "name": "S-seed15.json: token counts integral and consistent",
+   "ok": true,
+   "detail": "correct tokens 1928.0000 from R, 1928.0000 from P"
+  },
+  {
+   "name": "S-seed15.json: boundary counts integral and consistent",
+   "ok": true,
+   "detail": "correct boundaries 1630.0000 of 2262 gold, 1850 hyp"
+  },
+  {
+   "name": "S-seed15.json: lexicon counts integral",
+   "ok": true,
+   "detail": "correct types 210.0000 of 353, hyp types 340.0000"
+  },
+  {
+   "name": "S-seed15.json: multiword count integral",
+   "ok": true,
+   "detail": "570.0000 of 2850"
+  },
+  {
+   "name": "S-seed15.json: F identities",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed15.json: BP_minus_BR identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S-seed15.json: receipt exit 0, args and corpus hash",
+   "ok": true,
+   "detail": "rc 0, args ['S', '15']"
+  },
+  {
+   "name": "summary per-seed D matches recomputation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reported mean D 18.71 and interval 17.00 to 20.43 match",
+   "ok": true,
+   "detail": "mean 18.7143, ci 17.0020 to 20.4266"
+  },
+  {
+   "name": "reported verdict supported, 5 of 5 seeds D above 0, mechanism 5 of 5",
+   "ok": true,
+   "detail": "verdict supported, positive 5, mechanism 5"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap S seed 11 and seed 12 result files",
+   "rejected": true,
+   "failed_checks": [
+    "S-seed11.json: labels match file name",
+    "S-seed12.json: labels match file name",
+    "summary per-seed D matches recomputation",
+    "reported mean D 18.71 and interval 17.00 to 20.43 match"
+   ]
+  },
+  {
+   "name": "reorder: swap S seed 11 and 12 metrics with seed labels kept",
+   "rejected": true,
+   "failed_checks": [
+    "summary per-seed D matches recomputation",
+    "reported mean D 18.71 and interval 17.00 to 20.43 match"
+   ]
+  },
+  {
+   "name": "score change: L seed 13 BR lowered by 0.5 points (gap kept consistent)",
+   "rejected": true,
+   "failed_checks": [
+    "L-seed13.json: boundary counts integral and consistent",
+    "L-seed13.json: F identities",
+    "summary per-seed D matches recomputation",
+    "reported mean D 18.71 and interval 17.00 to 20.43 match"
+   ]
+  },
+  {
+   "name": "score change: L seed 13 hyp_tokens plus 1",
+   "rejected": true,
+   "failed_checks": [
+    "L-seed13.json: token counts integral and consistent",
+    "L-seed13.json: boundary counts integral and consistent",
+    "L-seed13.json: multiword count integral"
+   ]
+  },
+  {
+   "name": "score change: summary D for seed 13 plus 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "summary per-seed D matches recomputation"
+   ]
+  },
+  {
+   "name": "membership change: drop L seed 15",
+   "rejected": true,
+   "failed_checks": [
+    "membership: exactly S and L for seeds 11 to 15",
+    "L-seed15.json: present"
+   ]
+  },
+  {
+   "name": "membership change: add an extra seed 16",
+   "rejected": true,
+   "failed_checks": [
+    "membership: exactly S and L for seeds 11 to 15"
+   ]
+  },
+  {
+   "name": "membership change: scored slice shifted to utterances 1 to 1,000",
+   "rejected": true,
+   "failed_checks": [
+    "L-seed11.json: gold token count",
+    "L-seed11.json: token counts integral and consistent",
+    "L-seed11.json: boundary counts integral and consistent",
+    "L-seed11.json: lexicon counts integral"
+   ]
+  },
+  {
+   "name": "label flip: S and L contents swapped for seed 14 with labels rewritten",
+   "rejected": true,
+   "failed_checks": [
+    "L-seed14.json: split",
+    "S-seed14.json: split",
+    "summary per-seed D matches recomputation",
+    "reported mean D 18.71 and interval 17.00 to 20.43 match"
+   ]
+  },
+  {
+   "name": "label flip: S seed 14 relabelled L",
+   "rejected": true,
+   "failed_checks": [
+    "S-seed14.json: labels match file name"
+   ]
+  },
+  {
+   "name": "hash change: corpus sha256 differs from the receipts",
+   "rejected": true,
+   "failed_checks": [
+    "L-seed11.json: receipt exit 0, args and corpus hash",
+    "L-seed12.json: receipt exit 0, args and corpus hash",
+    "L-seed13.json: receipt exit 0, args and corpus hash",
+    "L-seed14.json: receipt exit 0, args and corpus hash"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 18.714340860952355,
+  "D_per_seed": {
+   "11": 19.858515674350016,
+   "12": 20.303160622882025,
+   "13": 18.1307298654471,
+   "14": 18.38975531157162,
+   "15": 16.889542830511004
+  },
+  "sd": 1.3792506719552367,
+  "ci95": [
+   17.00204950672044,
+   20.42663221518427
+  ],
+  "seeds_D_positive": 5,
+  "n_seeds": 5,
+  "mean_L_gap": 33.94347775419109,
+  "mechanism_seeds_L_above_S": 5,
+  "verdict": "supported"
+ },
+ "gold_counts": {
+  "n_lines": 9790,
+  "utts": 1000,
+  "empty": 0,
+  "tokens": 3262,
+  "boundaries": 2262,
+  "types": 353
+ }
+}

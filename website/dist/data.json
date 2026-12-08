@@ -1,0 +1,353 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On utterances 1,001 to 2,000 of the Bernstein-Ratner corpus (1,000 of 9,790 utterances), training on 8,790 utterances instead of only the 1,000 scored ones widened BP minus BR by a mean of 18.71 points over 5 seeds (sd 1.38, 95% t interval 17.00 to 20.43).",
+   "display_values": [
+    "1,001",
+    "2,000",
+    "1,000",
+    "9,790",
+    "8,790",
+    "18.71",
+    "5",
+    "1.38",
+    "95",
+    "17.00",
+    "20.43"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "D was above 0 in 5 of 5 seeds: 19.86, 20.30, 18.13, 18.39 and 16.89 points for seeds 11 to 15.",
+   "display_values": [
+    "0",
+    "5",
+    "19.86",
+    "20.30",
+    "18.13",
+    "18.39",
+    "16.89",
+    "11",
+    "15"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed target was a mean D of at least 8 points with the interval above 0, so by the protocol rule the hypothesis is supported.",
+   "display_values": [
+    "8",
+    "0"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean BP minus BR on the same 1,000 scored utterances was 15.23 points in the 1,000-utterance control and 33.94 points with 8,790 training utterances.",
+   "display_values": [
+    "1,000",
+    "15.23",
+    "33.94",
+    "8,790"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Over 5 seeds, BP ranged 86.58 to 88.88 in the control and 91.87 to 94.06 with more data; BR ranged 71.00 to 74.23 and 57.60 to 59.55.",
+   "display_values": [
+    "5",
+    "86.58",
+    "88.88",
+    "91.87",
+    "94.06",
+    "71.00",
+    "74.23",
+    "57.60",
+    "59.55"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Token F ranged 60.45 to 65.42 in the control and 49.78 to 52.23 with more data, a drop of 9.56 to 13.31 points per seed; lexicon F ranged 59.74 to 63.28 and 59.62 to 63.43.",
+   "display_values": [
+    "60.45",
+    "65.42",
+    "49.78",
+    "52.23",
+    "9.56",
+    "13.31",
+    "59.74",
+    "63.28",
+    "59.62",
+    "63.43"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The share of hypothesized tokens spanning a gold word boundary was higher with more data in 5 of 5 seeds (18.55 to 21.47 percent in the control, 33.51 to 34.42 percent with more data); the protocol needed 4 of 5.",
+   "display_values": [
+    "5",
+    "18.55",
+    "21.47",
+    "33.51",
+    "34.42",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The fidelity precondition was met: mean BP minus BR with 8,790 training utterances was 33.94 points against a threshold of 10; the paper reports 30.2 points (BP 92.4, BR 62.2, Table 1) on all 9,790 utterances at 20,000 iterations.",
+   "display_values": [
+    "8,790",
+    "33.94",
+    "10",
+    "30.2",
+    "92.4",
+    "62.2",
+    "1",
+    "9,790",
+    "20,000"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator recomputed the gold counts (3,262 tokens, 2,262 internal boundaries, 353 types), the primary statistics and the verdict; 107 of 107 checks passed and 11 of 11 planted corruptions were rejected.",
+   "display_values": [
+    "3,262",
+    "2,262",
+    "353",
+    "107",
+    "11"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun of 10 of 10 runs in the same locked environment reproduced 180 of 180 compared fields exactly, excluding wall-clock seconds.",
+   "display_values": [
+    "10",
+    "180"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "On the development slice (utterances 1 to 1,000, 2,000 iterations), BP exceeded BR in 3 of 3 seeds but by only 3.9 to 8.1 points, under the stated 10-point tolerance.",
+   "display_values": [
+    "1",
+    "1,000",
+    "2,000",
+    "3",
+    "3.9",
+    "8.1",
+    "10"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "This tests our Python reimplementation at 2,000 of the paper's 20,000 iterations on one scored set of 1,000 utterances and two training sizes; it does not test the authors' code.",
+   "display_values": [
+    "2,000",
+    "20,000",
+    "1,000"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Not run: a full-corpus run at 20,000 iterations, intermediate training sizes, a second scored slice, and a literature search for prior corpus-size studies of this model.",
+   "display_values": [
+    "20,000"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Per seed (11, 12, 13, 14 and 15), BP minus BR on utterances 1,001 to 2,000 was 14.66, 13.71, 15.58, 16.16 and 16.05 points in the 1,000-utterance control and 34.52, 34.01, 33.71, 34.55 and 32.94 points with 8,790 training utterances.",
+   "display_values": [
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "1,001",
+    "2,000",
+    "14.66",
+    "13.71",
+    "15.58",
+    "16.16",
+    "16.05",
+    "1,000",
+    "34.52",
+    "34.01",
+    "33.71",
+    "34.55",
+    "32.94",
+    "8,790"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Per seed (11 to 15), BP was 88.88, 86.61, 86.58, 88.70 and 88.11 and BR was 74.23, 72.90, 71.00, 72.55 and 72.06 in the control; with more data BP was 94.06, 93.25, 93.21, 92.15 and 91.87 and BR was 59.55, 59.24, 59.50, 57.60 and 58.93.",
+   "display_values": [
+    "11",
+    "15",
+    "88.88",
+    "86.61",
+    "86.58",
+    "88.70",
+    "88.11",
+    "74.23",
+    "72.90",
+    "71.00",
+    "72.55",
+    "72.06",
+    "94.06",
+    "93.25",
+    "93.21",
+    "92.15",
+    "91.87",
+    "59.55",
+    "59.24",
+    "59.50",
+    "57.60",
+    "58.93"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Per seed (11 to 15), the multiword token rate was 18.55, 19.63, 21.47, 20.53 and 20.00 percent in the control and 33.51, 33.98, 33.84, 34.42 and 34.23 percent with more data; token F was 65.42, 62.08, 60.45, 63.09 and 63.09 and 52.23, 51.20, 50.89, 49.89 and 49.78.",
+   "display_values": [
+    "11",
+    "15",
+    "18.55",
+    "19.63",
+    "21.47",
+    "20.53",
+    "20.00",
+    "33.51",
+    "33.98",
+    "33.84",
+    "34.42",
+    "34.23",
+    "65.42",
+    "62.08",
+    "60.45",
+    "63.09",
+    "63.09",
+    "52.23",
+    "51.20",
+    "50.89",
+    "49.89",
+    "49.78"
+   ]
+  }
+ ],
+ "seeds": [
+  {
+   "seed": "11",
+   "D": "19.86",
+   "S": {
+    "gap": "14.66",
+    "BP": "88.88",
+    "BR": "74.23",
+    "multiword": "18.55",
+    "F": "65.42"
+   },
+   "L": {
+    "gap": "34.52",
+    "BP": "94.06",
+    "BR": "59.55",
+    "multiword": "33.51",
+    "F": "52.23"
+   }
+  },
+  {
+   "seed": "12",
+   "D": "20.30",
+   "S": {
+    "gap": "13.71",
+    "BP": "86.61",
+    "BR": "72.90",
+    "multiword": "19.63",
+    "F": "62.08"
+   },
+   "L": {
+    "gap": "34.01",
+    "BP": "93.25",
+    "BR": "59.24",
+    "multiword": "33.98",
+    "F": "51.20"
+   }
+  },
+  {
+   "seed": "13",
+   "D": "18.13",
+   "S": {
+    "gap": "15.58",
+    "BP": "86.58",
+    "BR": "71.00",
+    "multiword": "21.47",
+    "F": "60.45"
+   },
+   "L": {
+    "gap": "33.71",
+    "BP": "93.21",
+    "BR": "59.50",
+    "multiword": "33.84",
+    "F": "50.89"
+   }
+  },
+  {
+   "seed": "14",
+   "D": "18.39",
+   "S": {
+    "gap": "16.16",
+    "BP": "88.70",
+    "BR": "72.55",
+    "multiword": "20.53",
+    "F": "63.09"
+   },
+   "L": {
+    "gap": "34.55",
+    "BP": "92.15",
+    "BR": "57.60",
+    "multiword": "34.42",
+    "F": "49.89"
+   }
+  },
+  {
+   "seed": "15",
+   "D": "16.89",
+   "S": {
+    "gap": "16.05",
+    "BP": "88.11",
+    "BR": "72.06",
+    "multiword": "20.00",
+    "F": "63.09"
+   },
+   "L": {
+    "gap": "32.94",
+    "BP": "91.87",
+    "BR": "58.93",
+    "multiword": "34.23",
+    "F": "49.78"
+   }
+  }
+ ],
+ "primary": {
+  "mean_D": "18.71",
+  "sd_D": "1.38",
+  "ci95": [
+   "17.00",
+   "20.43"
+  ],
+  "seeds_D_positive": "5",
+  "n": "5",
+  "mean_S_gap": "15.23",
+  "mean_L_gap": "33.94"
+ },
+ "paper": {
+  "BP": "92.4",
+  "BR": "62.2",
+  "gap": "30.2"
+ },
+ "data_sha256": "d66ecf2dd197c7480c14479ceec961955c14868aa237c2aa0d0262f696294ce0"
+}

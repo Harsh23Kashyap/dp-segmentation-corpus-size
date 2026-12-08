@@ -1,0 +1,9 @@
+{
+ "slug": "dp-segmentation-corpus-size",
+ "institution": "University of Edinburgh",
+ "area": "computational linguistics: unsupervised word segmentation of child-directed speech",
+ "accent": "#233e42",
+ "type_pairing": "Optima headings / Palatino text / Menlo figures",
+ "archetype": "transcript-margin split: question and the paper's gap beside our gap on the first screen, study and one seed inspector below",
+ "signature": "gap ruler: each seed's boundary precision minus recall drawn as a tick-ended span from the small-corpus tick to the large-corpus tick, with the paper's gap as a dashed reference tick"
+}

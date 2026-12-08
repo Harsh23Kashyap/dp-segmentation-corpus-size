@@ -1,0 +1,67 @@
+{
+ "paper": {
+  "title": "A Bayesian framework for word segmentation: Exploring the effects of context",
+  "version": "author preprint for Cognition 112(1):21-54, 2009",
+  "url": "https://homepages.inf.ed.ac.uk/sgwater/papers/cognition-hdp.pdf",
+  "pdf_sha256": "002ac65934875fbc9ec15d9c48fd6963535ece51983b6a0afb5249c3d1307b14"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction (first page)",
+  "3 Unigram model: 3.1 Generative model, 3.2 Inference, 3.3 Simulations (Data, Evaluation procedure, Results and Discussion through Table 2)",
+  "A.1.4 Inference (Gibbs sampler, Equations 10 to 17, Figure 11, annealing regimes, Figure 12)",
+  "6 General discussion (searched for stated limitations)"
+ ],
+ "pages_total": 57,
+ "pages_read": 11,
+ "pages_skimmed": 46,
+ "pages_read_list": [
+  1,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  46,
+  47,
+  48,
+  49
+ ],
+ "figures_total": 14,
+ "figures_inspected": [
+  "Figure 2 (p. 15, viewed as image)",
+  "Figure 11 (p. 47, text extraction)",
+  "Figure 12 (p. 49, text extraction only)",
+  "Table 1 (p. 16)",
+  "Table 2 (p. 16)"
+ ],
+ "code": {
+  "repo": "https://homepages.inf.ed.ac.uk/sgwater/software/dpseg-1.2.1.tar.gz",
+  "commit": "release 1.2.1, sha256 34ac3eb30db0f4bab73d2825068d71bebb3a5ed3aa228d2cfca6ebf8e40b370b",
+  "license": "none (README: free for research purposes)",
+  "files_read": [
+   {
+    "path": "dpseg-1.2.1/README",
+    "lines": 70
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "dpseg-1.2.1/*.cc, *.h",
+   "reason": "C++ reference not compiled; the reproduction reimplements Appendix A in Python. Sampler source to be read in the design stage only if a mismatch needs it."
+  },
+  {
+   "path": "Section 4 and Section 5 (bigram HDP model), Appendix A.2 onward",
+   "reason": "not the reproduced result; skimmed"
+  }
+ ],
+ "open_questions": [
+  "Do CHILDES or TalkBank terms restrict publishing outputs derived from br-phono.txt beyond the README's citation request?",
+  "Is a pure Python iteration about 1 s as estimated, or is numba needed to fit the time box?",
+  "How many iterations with a compressed annealing schedule keep BP well above BR and token F near 54?",
+  "figures_total 14 counts 'Figure N:' captions in the extracted text (Figures 1 to 14); only the figures listed in figures_inspected were examined."
+ ]
+}
